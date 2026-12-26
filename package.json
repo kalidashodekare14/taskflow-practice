@@ -4,7 +4,7 @@
 	"description": "Taskflow — Express 5, TypeScript, and Drizzle ORM REST API",
 	"main": "server.js",
 	"scripts": {
-		"dev": "tsc --watch src/server.ts",
+		"dev": "bun --watch src/server.ts",
 		"db:generate": "bunx drizzle-kit generate",
 		"db:migrate": "bunx drizzle-kit migrate",
 		"db:studio": "bunx drizzle-kit studio",
