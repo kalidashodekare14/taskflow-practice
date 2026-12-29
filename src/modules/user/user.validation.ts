@@ -1,6 +1,4 @@
 import { z } from "zod";
-import { create } from "./user.repository";
-import { createUser } from "./user.controller";
 
 export const createUserSchema = z.object({
   name: z
@@ -19,4 +17,11 @@ export const createUserSchema = z.object({
     .toLowerCase(),
 });
 
+export const updateUserShema = createUserSchema
+  .exactPartial()
+  .refine((data) => Object.keys(data).length > 0, {
+    error: "Send at least one filed to update",
+  });
+
 export type createUserInputType = z.infer<typeof createUserSchema>;
+export type updateUserInputType = z.infer<typeof updateUserShema>;
